@@ -15,7 +15,7 @@ Both services are public in this proposal. The admin's sign-in page and static a
 
 ## Routing and bindings
 
-The public router redirects `/admin` to `/admin/`, selects the admin service for `/admin/*`, and strips that prefix for static route lookup through `destination.path`. The admin's Vite build uses `/admin/` as its browser asset base, and React Router uses that same base for links and deep links. The service's SPA fallback serves its index page for client-side routes.
+The public router selects the admin service for `/admin` and `/admin/*`, and strips that prefix for static route lookup through `destination.path`. The admin's Vite build uses `/admin/` as its browser asset base, and React Router uses that same base for links and deep links. The service checks its filesystem before applying the SPA fallback, so scripts, styles and images keep their correct content types. Client-side routes then fall back to index.html. The admin router accepts the bare /admin entry path without a trailing-slash redirect loop.
 
 The admin browser calls same-origin URLs such as `/api/products`. The top-level `/api/*` rewrite sends those requests directly to Next.js. Storefront links use `/` on the shared domain.
 

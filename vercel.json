@@ -7,13 +7,16 @@
       "buildCommand": "npm run build -- --base=/admin/",
       "devCommand": "npm run dev -- --base=/admin/ --port $PORT",
       "outputDirectory": "build",
-      "rewrites": [
+      "installCommand": "npx --yes npm@11.13.0 ci",
+      "routes": [
         {
-          "source": "/(.*)",
-          "destination": "/index.html"
+          "handle": "filesystem"
+        },
+        {
+          "src": "/(.*)",
+          "dest": "/index.html"
         }
-      ],
-      "installCommand": "npx --yes npm@11.13.0 ci"
+      ]
     },
     "frontend": {
       "root": "frontend",
@@ -22,6 +25,13 @@
     }
   },
   "rewrites": [
+    {
+      "source": "/admin",
+      "destination": {
+        "service": "admin",
+        "path": "/"
+      }
+    },
     {
       "source": "/admin/:path*",
       "destination": {
@@ -40,13 +50,6 @@
       "destination": {
         "service": "frontend"
       }
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/admin",
-      "destination": "/admin/",
-      "permanent": false
     }
   ]
 }
