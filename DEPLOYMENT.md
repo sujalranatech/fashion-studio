@@ -39,7 +39,7 @@ This Windows workstation's Vercel CLI runs detected both services but could not 
 
 ## Vercel project settings
 
-Import the GitHub repository as one Vercel project with the repository root selected, not either application directory. Both applications pin Node.js 24.x. The admin installs with npm ci; the storefront explicitly installs with pnpm 12.11.2 so Vercel does not select an older pnpm that cannot parse its lockfile. Vercel reads the per-service framework and build settings from `vercel.json`.
+Import the GitHub repository as one Vercel project with the repository root selected, not either application directory. Both applications pin Node.js 24.x. The admin explicitly installs with npm 11.13.0 using npm ci; the storefront explicitly installs with pnpm 12.11.2 so Vercel does not select an older pnpm that cannot parse its lockfile. Vercel reads the per-service framework and build settings from `vercel.json`.
 
 Configure secrets in Vercel's environment settings for each intended deployment environment:
 

@@ -1,6 +1,7 @@
 # Local credentials and configuration
 .env
 .env.*
+.env*
 !.env.example
 *.pem
 *.key
@@ -15,7 +16,7 @@ out/
 coverage/
 *.tsbuildinfo
 *.log
-.vercel/
+.vercel
 .DS_Store
 Thumbs.db
 

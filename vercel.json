@@ -13,7 +13,7 @@
           "destination": "/index.html"
         }
       ],
-      "installCommand": "npm ci"
+      "installCommand": "npx --yes npm@11.13.0 ci"
     },
     "frontend": {
       "root": "frontend",
