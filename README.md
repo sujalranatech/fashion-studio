@@ -13,7 +13,7 @@ The admin uses the API served by the storefront. Start both applications for loc
 
 ## Setup
 
-Use Node.js 22 or later. Install the storefront dependencies with pnpm and the admin dependencies with npm, using their committed lockfiles.
+Use Node.js 24.x. Install the storefront dependencies with pnpm and the admin dependencies with npm, using their committed lockfiles.
 
 1. Copy `frontend/.env.example` to `frontend/.env.local` and configure MongoDB. Use a replica set, such as Atlas, for transactional inventory updates.
 2. In `frontend`, run `pnpm install` and `pnpm dev`.

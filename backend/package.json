@@ -29,7 +29,7 @@
         "yup": "^0.32.11"
     },
     "engines": {
-        "node": ">=22.0.0"
+        "node": "24.x"
     },
     "scripts": {
         "dev": "vite",
@@ -44,5 +44,6 @@
         "@vitejs/plugin-react": "^5.1.2",
         "ajv": "^7.2.4",
         "vite": "^7.3.1"
-    }
+    },
+    "packageManager": "npm@11.13.0"
 }

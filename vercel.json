@@ -12,11 +12,13 @@
           "source": "/(.*)",
           "destination": "/index.html"
         }
-      ]
+      ],
+      "installCommand": "npm ci"
     },
     "frontend": {
       "root": "frontend",
-      "framework": "nextjs"
+      "framework": "nextjs",
+      "installCommand": "npx --yes pnpm@12.11.2 install --frozen-lockfile"
     }
   },
   "rewrites": [
