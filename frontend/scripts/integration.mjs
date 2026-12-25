@@ -60,6 +60,20 @@ try {
   await request('/api/products', { cookie: adminCookie, headers: { Origin: 'https://untrusted.example' }, body: {}, status: 403 });
   pass('server sessions verify credentials, upgrade legacy passwords and reject foreign origins');
 
+  const pixels = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aD1kAAAAASUVORK5CYII=', 'base64');
+  const form = new FormData(); form.append('file', new Blob([pixels], { type: 'image/png' }), 'qa-pixel.png');
+  const uploadResponse = await fetch(new URL('/api/upload', base), { method: 'POST', headers: { Cookie: adminCookie }, body: form });
+  assert.equal(uploadResponse.status, 201);
+  const uploaded = await uploadResponse.json();
+  const image = await db.collection('productImages.files').findOne({ filename: uploaded.url.split('/').pop() });
+  assert.ok(image, 'Uploaded image must persist in MongoDB GridFS');
+  const imageResponse = await fetch(new URL(uploaded.url, base));
+  assert.equal(imageResponse.status, 200); assert.equal(imageResponse.headers.get('content-type'), 'image/png');
+  assert.deepEqual(Buffer.from(await imageResponse.arrayBuffer()), pixels);
+  assert.equal((await fetch(new URL(uploaded.url, base), { headers: { 'If-None-Match': imageResponse.headers.get('etag') } })).status, 304);
+  assert.equal((await fetch(new URL('/uploads/not-an-image', base))).status, 404);
+  pass('GridFS uploads persist and download with correct bytes and caching');
+
   await request('/api/products', { cookie: adminCookie, body: { name: 'Invalid', price: -1 }, status: 400 });
   await request('/api/admin/store-profile', { status: 401 });
   if (!(await db.collection('storeprofiles').findOne({ _id: 'store' }))) {
@@ -150,6 +164,9 @@ try {
   if (mongoose.connection.readyState === 1) {
     const db = mongoose.connection;
     const users = await db.collection('users').find({ email: { $in: [adminEmail, customerEmail] } }).toArray();
+    const bucket = new mongoose.mongo.GridFSBucket(db.db, { bucketName: 'productImages' });
+    const images = await bucket.find({ 'metadata.uploadedBy': { $in: users.map(user => String(user._id)) } }).toArray();
+    for (const image of images) await bucket.delete(image._id);
     await db.collection('sessions').deleteMany({ userId: { $in: users.map(user => user._id) } });
     await db.collection('orders').deleteMany({ 'customer.email': customerEmail });
     await db.collection('products').deleteMany({ id: { $in: ids }, name: { $regex: '^' + tag } });

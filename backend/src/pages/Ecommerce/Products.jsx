@@ -1,3 +1,4 @@
+import { adminAsset, storefrontHref } from "../../publicPaths";
 import React, { useState, useRef, useEffect } from "react";
 import {
     Container,
@@ -112,7 +113,7 @@ const Products = () => {
     const handleImageFileChange = async (event) => {
         const file = event.target.files?.[0];
         if (!file) return;
-        if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) { toast.error("Choose a PNG, JPEG, or WebP image up to 5 MB."); return; }
+        if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 4 * 1024 * 1024) { toast.error("Choose a PNG, JPEG, or WebP image up to 4 MB."); return; }
         const previousImage = formData.image;
         if (previewRef.current) URL.revokeObjectURL(previewRef.current);
         previewRef.current = URL.createObjectURL(file);
@@ -377,7 +378,7 @@ const Products = () => {
                                                                         className="img-fluid d-block rounded"
                                                                         style={{ height: "45px", width: "45px", objectFit: "cover" }}
                                                                         onError={(e) => {
-                                                                            e.currentTarget.onerror = null; e.currentTarget.src = "/brand/fs-monogram.png";
+                                                                            e.currentTarget.onerror = null; e.currentTarget.src = adminAsset("brand/fs-monogram.png");
                                                                         }}
                                                                     />
                                                                 </div>
@@ -446,7 +447,7 @@ const Products = () => {
                                                             <td className="text-center">
                                                                 <div className="d-flex justify-content-center gap-1.5">
                                                                     <a
-                                                                        href={`${import.meta.env.VITE_STOREFRONT_URL || "http://localhost:3000"}/products/${p.id}`}
+                                                                        href={storefrontHref(`products/${p.id}`)}
                                                                         target="_blank"
                                                                         rel="noopener noreferrer"
                                                                         className="btn btn-sm btn-soft-secondary btn-icon"

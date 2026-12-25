@@ -4,6 +4,7 @@
  * 
  * Uses cookie-based session authentication (express-session)
  */
+import { adminAsset } from "../publicPaths";
 import api from "./index";
 import { ENDPOINTS } from "./endpoints";
 
@@ -103,7 +104,7 @@ export const logout = async () => {
         localStorage.removeItem("role");
         localStorage.removeItem("user");
         sessionStorage.removeItem("authUser");
-        globalThis.location.href = "/";
+        globalThis.location.href = adminAsset("login");
     }
 };
 

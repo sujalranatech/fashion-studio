@@ -1,11 +1,18 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+    // Used only by the separate Vite dev server. In Vercel Services, browser
+    // requests reach /api on the shared public origin through top-level routing.
+    // Runtime service-binding variables must not be read by this build config.
+    const local = loadEnv(mode, __dirname, 'DEV_');
+    const storefront = local.DEV_STOREFRONT_URL || 'http://localhost:3000';
+
+    return {
     plugins: [react()],
     resolve: {
         alias: {
@@ -17,15 +24,15 @@ export default defineConfig({
         open: false,
         proxy: {
             '/api': {
-                target: 'http://localhost:3000',
+                target: storefront,
                 changeOrigin: true,
             },
             '/uploads': {
-                target: 'http://localhost:3000',
+                target: storefront,
                 changeOrigin: true,
             },
             '/images': {
-                target: 'http://localhost:3000',
+                target: storefront,
                 changeOrigin: true,
             },
         },
@@ -65,4 +72,5 @@ export default defineConfig({
             },
         },
     },
+    };
 });

@@ -1,3 +1,4 @@
+import { adminAsset } from "../publicPaths";
 import React, { useContext, useEffect } from "react";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
@@ -624,7 +625,7 @@ const Sidebar = ({ layoutType }) => {
             <div className="app-menu navbar-menu minimal-sidebar">
                 <div className="navbar-brand-box minimal-logo-box">
                     <Link to="/dashboard" className="fs-admin-brand" aria-label="Fashion Studio dashboard">
-                        <img src="/brand/fs-monogram.png" alt="" className="fs-admin-mark" width="38" height="38" />
+                        <img src={adminAsset("brand/fs-monogram.png")} alt="" className="fs-admin-mark" width="38" height="38" />
                         <span className="fs-admin-wordmark">
                             <span>Fashion</span>
                             <span>Studio</span>

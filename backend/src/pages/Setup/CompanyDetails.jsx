@@ -267,8 +267,8 @@ const CompanyDetails = () => {
     e.stopPropagation();
     const file = e.dataTransfer.files[0];
     if (file) {
-      if (file.size > 5 * 1024 * 1024) {
-        toast.error("File size should not exceed 5MB");
+      if (file.size > 4 * 1024 * 1024) {
+        toast.error("File size should not exceed 4MB");
         return;
       }
       if (!file.type.startsWith("image/")) {

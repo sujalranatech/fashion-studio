@@ -4,7 +4,7 @@ The active applications are `frontend` (Next.js storefront and API, port 3000) a
 
 ## Local development
 
-Use `frontend/.env.example` as a configuration reference. Keep real settings in `frontend/.env.local`. Run `npm run dev` in each active application. The admin proxies API and image requests to the storefront. Production must configure the same proxy routes, use HTTPS, and set APP_URL and ADMIN_URL to the exact public origins. Uploaded product images are stored under frontend/public/uploads; persist that directory across deployments. External product image URLs must use HTTPS and a host listed in IMAGE_HOSTS (default: images.unsplash.com).
+Use `frontend/.env.example` as a configuration reference. Keep real settings in `frontend/.env.local`. Run `npm run dev` in each active application for separate local servers. The admin proxies API and image requests to the storefront in that mode. For the shared-domain Vercel setup, run `vercel dev --local` from the repository root and open `/admin/login` for the admin. See [DEPLOYMENT.md](DEPLOYMENT.md) for service routing and environment configuration. Uploaded images persist in MongoDB GridFS and are served from `/uploads/*`. External product image URLs must use HTTPS and a host listed in IMAGE_HOSTS (default: images.unsplash.com).
 
 Admin access requires a real ADMIN user in MongoDB and a server session. Browser local storage does not grant permissions. Public registration always creates CUSTOMER accounts. Existing passwords are upgraded to salted scrypt hashes by `npm run migrate:passwords`; this preserves their current values. Remove or rotate old demo passwords before launch. No endpoint creates a default admin. For the first administrator, run `npm run admin:create` from an interactive terminal and enter an email and a new password. The password prompt is hidden. The command will not overwrite an existing account.
 
@@ -33,7 +33,7 @@ Stripe fulfillment reference: https://docs.stripe.com/checkout/fulfillment
 
 ## Backups and recovery
 
-Run `npm run backup`. BACKUP_DIRECTORY must be on a restricted, encrypted volume outside public/uploads. The script uses a consistent MongoDB snapshot transaction and writes compressed BSON Extended JSON for users, products, orders, store profile and counters. Temporary sessions and login-attempt records are excluded. No external database tool is needed. Backups contain private customer data and password hashes; restrict access, encrypt storage and transfer, and keep an off-machine copy.
+Run `npm run backup`. BACKUP_DIRECTORY must be on a restricted, encrypted volume outside the public directory. The script uses a consistent MongoDB snapshot transaction and writes compressed BSON Extended JSON for users, products, orders, store profile, counters and both GridFS image collections. Temporary sessions and login-attempt records are excluded. No external database tool is needed. Backups contain private customer data and password hashes; restrict access, encrypt storage and transfer, and keep an off-machine copy.
 
 Schedule backups using the hosting platform or OS task scheduler and monitor exit codes. Alternatively enable Atlas backups if the cluster tier supports them. Scheduling and Atlas backup settings require deployment/account configuration; this repository alone does not enable them.
 

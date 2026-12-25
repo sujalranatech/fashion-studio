@@ -22,6 +22,8 @@ Use Node.js 22 or later. Install the storefront dependencies with pnpm and the a
 
 Optional admin configuration is documented in `backend/.env.example`.
 
+For the proposed shared-domain Vercel Services setup, see [DEPLOYMENT.md](DEPLOYMENT.md). Run `vercel dev --local` from the repository root to start both services together, with the storefront at `/` and the admin at `/admin/login`. The public API remains in the Next.js service at `/api/*`.
+
 ## Features
 
 - Responsive storefront and admin panel with Fashion Studio branding.

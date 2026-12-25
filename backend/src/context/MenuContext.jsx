@@ -1,4 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
+import { adminPathname } from "../publicPaths";
 import { createContext, useEffect, useState, useContext, useMemo, useCallback } from "react";
 import PropTypes from "prop-types";
 import { getCurrentUser } from "../api/auth.api";
@@ -444,7 +445,7 @@ const MenuProvider = ({ children }) => {
     }, [menuCache.completeMenus]);
 
     const updatePermissionsByCurrentUrl = useCallback(() => {
-        const currentPath = globalThis.location.pathname;
+        const currentPath = adminPathname(globalThis.location.pathname);
         const menuId = findMenuIdByUrlInComplete(currentPath);
         if (menuId) {
             updateCurrentPagePermissions(menuId);

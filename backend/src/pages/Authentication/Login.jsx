@@ -1,3 +1,4 @@
+import { adminAsset } from "../../publicPaths";
 import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
@@ -23,7 +24,7 @@ export default function Login() {
         <section className="card border shadow-sm w-100" style={{ maxWidth: 420 }}>
             <div className="card-body p-4 p-sm-5">
                 <Link to="/" className="d-inline-flex align-items-center gap-3 text-dark text-decoration-none mb-4">
-                    <img src="/brand/fs-monogram.png" alt="" width="42" height="42" /><strong className="fs-20">Fashion Studio</strong>
+                    <img src={adminAsset("brand/fs-monogram.png")} alt="" width="42" height="42" /><strong className="fs-20">Fashion Studio</strong>
                 </Link>
                 <h1 className="fs-24">Admin sign in</h1>
                 <p className="text-muted mb-4">Manage your catalog, orders, and customers.</p>

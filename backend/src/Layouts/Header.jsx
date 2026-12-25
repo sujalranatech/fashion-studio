@@ -1,3 +1,4 @@
+import { storefrontHref } from "../publicPaths";
 import React from "react";
 import ProfileDropdown from "../Components/Common/ProfileDropdown";
 
@@ -95,7 +96,7 @@ const Header = () => {
                     <div className="d-flex align-items-center">
                         {/* Link to Live Frontend Store */}
                         <a
-                            href={import.meta.env.VITE_STOREFRONT_URL || "http://localhost:3000"}
+                            href={storefrontHref()}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn btn-sm btn-outline-primary d-flex align-items-center gap-1 me-3"

@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import { createReadStream } from 'node:fs';
 import { createGunzip } from 'node:zlib';
 import { createInterface } from 'node:readline';
-const allowed = ['users', 'products', 'orders', 'storeprofiles', 'counters'];
+const allowed = ['users', 'products', 'orders', 'storeprofiles', 'counters', 'productImages.files', 'productImages.chunks'];
 try {
   const destination = process.env.RESTORE_DATABASE || '';
   if (!/^[a-zA-Z0-9]+_restore(?:_[a-zA-Z0-9_]+)?$/.test(destination)) throw new Error('Choose an isolated database named STORE_restore or STORE_restore_TEST.');

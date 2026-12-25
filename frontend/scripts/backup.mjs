@@ -4,7 +4,7 @@ import { mkdir, rename, rm } from 'node:fs/promises';
 import { createGzip } from 'node:zlib';
 import { pipeline } from 'node:stream/promises';
 import path from 'node:path';
-const collections = ['users', 'products', 'orders', 'storeprofiles', 'counters'];
+const collections = ['users', 'products', 'orders', 'storeprofiles', 'counters', 'productImages.files', 'productImages.chunks'];
 const directory = path.resolve(process.env.BACKUP_DIRECTORY || './backups');
 let session, temporary;
 try {
