@@ -1,0 +1,31 @@
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Dependencies and generated output
+node_modules/
+.next/
+build/
+dist/
+out/
+coverage/
+*.tsbuildinfo
+*.log
+.vercel/
+.DS_Store
+Thumbs.db
+
+# Private runtime data and machine-local tools
+backups/
+uploads/
+frontend/src/data/
+.codex/
+.agents/
+.qa-tools/
+
+# Unused parallel starter; the active apps are frontend and backend
+/fashion/
