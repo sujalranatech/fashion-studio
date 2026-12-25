@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    path: process.env.VERCEL ? "/_vercel/image" : "/_next/image",
     remotePatterns: (process.env.IMAGE_HOSTS || "images.unsplash.com").split(",").map(host => ({ protocol: "https" as const, hostname: host.trim(), port: "" })).filter(pattern => pattern.hostname),
   },
   experimental: {

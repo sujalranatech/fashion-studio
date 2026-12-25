@@ -1,5 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "images": {
+    "sizes": [32, 48, 64, 96, 128, 256, 384, 640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    "localPatterns": [
+      { "pathname": "^/images/.*$", "search": "" },
+      { "pathname": "^/brand/.*$", "search": "" },
+      { "pathname": "^/uploads/.*$", "search": "" }
+    ],
+    "remotePatterns": [
+      { "protocol": "https", "hostname": "images.unsplash.com", "port": "", "pathname": "^/.*$" }
+    ],
+    "qualities": [75],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 14400
+  },
   "services": {
     "admin": {
       "root": "backend",

@@ -19,6 +19,8 @@ The public router selects the admin service for `/admin` and `/admin/*`, preserv
 
 The admin browser calls same-origin URLs such as `/api/products`. The top-level `/api/*` rewrite sends those requests directly to Next.js. Storefront links use `/` on the shared domain.
 
+The root `images` configuration enables Vercel's native image optimizer for the shared deployment. On Vercel, Next.js generates `/_vercel/image` URLs; local development keeps `/_next/image`. Keep the allowed sizes and remote hosts in the root configuration aligned with the storefront's image configuration. Bundled catalog images, branding, and GridFS uploads are allowed local sources.
+
 There are no server-function-to-service calls in this architecture, so no bindings are declared. A static Vite bundle cannot use a runtime service binding. Do not put internal service URLs or credentials into `VITE_*` variables. If a separate private API is added later, declare its binding on the server-side caller and read that variable only inside runtime functions.
 
 ## Local validation
